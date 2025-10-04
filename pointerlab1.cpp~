@@ -1,0 +1,15 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+  int *P;
+  P = new int;
+  *P = 3;
+  delete P; // P’s cell is gone!
+  cout << *P << endl;
+  *P = 5;
+
+  return 0;
+}

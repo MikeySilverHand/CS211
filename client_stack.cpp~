@@ -1,0 +1,106 @@
+#include <iostream>
+#include "stack.h"
+using namespace std;
+
+bool stack::isValid(char symbol)
+{
+  if(symbol != '-' && symbol != '+' && symbol != '/' && symbol != '*')
+    return false;
+  else
+    return true;
+}
+
+
+double stack::isOperand(char symbol)
+{
+  double num;
+  
+  num = symbol - '0';
+  
+  return num;
+}
+
+double stack::doMath(char symbol, double operand1, double operand2)
+{
+  switch (symbol)
+    {
+    case '/':
+      return operand2/operand1;
+    case '+':
+      return operand2+operand1;
+    case '-':
+      return operand2-operand1;
+    case '*':
+      return operand2*operand1;
+    default:
+      return 0;
+    }
+}
+	   
+int stack::postfixexpression(string pfe, double& result)
+{
+  el_t num;
+  double num1, num2;
+  
+  try{
+    for(int i = 0; i < pfe.length(); i++)
+      {
+        if(pfe[i] != '-' && pfe[i] != '+' && pfe[i] != '/' && pfe[i] != '*')
+          {
+            push(pfe[i]);
+          }
+        else
+          {
+            if(!isValid(pfe[i]))
+              return -1;
+            pop(num);
+            num1 = isOperand(num);
+            pop(num);
+            num2 = isOperand(num);
+            result = doMath(pfe[i], num1, num2);
+	    num = result + '0';
+            push(num);
+          }
+      }
+  }
+  catch(stack::Underflow){
+    return 2;
+  }
+  catch(stack::Overflow){
+    return -2;
+  }
+
+  pop(num);
+  result = isOperand(num);
+  
+  if(!isEmpty())
+    return 3;
+
+  return 1;
+}  
+
+int main()
+{
+  stack stacks;
+  string pfe;
+  double result;
+  int num;
+
+  cout << "Enter a post fix expression: ";
+  cin >> pfe;
+
+  num = stacks.postfixexpression(pfe, result);
+
+  if(num == 1)
+    cout << "The result of your post fix expression is " << result << endl;
+  else if(num == 2)
+    cout << "Underflow" << endl;
+  else if(num == 3)
+    cout << "Incomplete expression" << endl;
+  else if(num == -1)
+    cout << "An Invalid Operator was inputed" << endl;
+  else
+    cout << "Overflow" << endl;
+    
+  return 0;
+}

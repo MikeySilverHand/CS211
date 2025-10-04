@@ -1,0 +1,19 @@
+#include <iostream>
+#include "movie.h"
+using namespace std;
+
+int main()
+{
+  const int SIZE = 3;
+  movie movi;
+  movie mov[SIZE];
+  double avg;
+  
+  cout << "You will have to enter the information for 3 different movies." << endl << endl;
+
+  mov[0].getmovie(mov, SIZE);
+  avg = movi.average(mov, SIZE);
+  mov[0].display(mov, avg, SIZE);
+  
+  return 0;
+}

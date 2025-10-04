@@ -1,0 +1,124 @@
+#include <iostream>
+#include "lqueue.h"
+using namespace std;
+
+int main()
+{
+  //CASE 1
+  lqueue L;
+  el_t X;
+
+  //check empty and report the result
+  if(L.isEmpty())
+    cout << " EMPTY " << endl;
+  else
+    cout << "The Queue has elements inside of it" << endl;
+
+  //display the queue
+  L.displayAll();
+
+  //add 3 integers 1,2,3
+  L.addRear(1);
+  L.addRear(2);
+  L.addRear(3);
+
+  //display the queue again
+  L.displayAll();
+
+  //remove twice
+  L.deleteFront(X);
+  cout << X << endl;
+  L.deleteFront(X);
+  cout << X << endl;
+
+  //display the queue again
+  L.displayAll();
+
+  //check empty again and report the result
+   if(L.isEmpty())
+    cout << " EMPTY " << endl;
+  else
+    cout << "The Queue has elements inside of it" << endl;
+
+   //remove again
+   L.deleteFront(X);
+   cout << X << endl;
+
+
+   //CASE 2
+   lqueue L2;
+
+   //display the queue which is empty
+   L2.displayAll();
+
+   //immediately try to remove
+   try{
+     L2.deleteFront(X);
+   }
+   catch(lqueue::Underflow){
+     cout << "Underflow" << endl;
+   } 
+
+   //CASE 3
+   lqueue L3;
+
+   //Display the queue which is empty
+   L3.displayAll();
+   
+   //Try to delete front 
+    try{
+     L2.deleteFront(X);
+   }
+   catch(lqueue::Underflow){
+     cout << "Underflow" << endl;
+   }
+   
+   //Check if it is empty 
+    if(L2.isEmpty())
+    cout << " EMPTY " << endl;
+  else
+    cout << "The Queue has elements inside of it" << endl;
+
+   //Add an integer 1 
+    L3.addRear(1);
+    
+   //Check if it is empty 
+    if(L2.isEmpty())
+    cout << " EMPTY " << endl;
+  else
+    cout << "The Queue has elements inside of it" << endl;
+    
+   //Display all 
+    L3.displayAll();
+    
+   //Add an integer 2,3,4 
+    L3.addRear(2);
+    L3.addRear(3);
+    L3.addRear(4);
+    
+   //Display all 
+    L3.displayAll();
+    
+   //Check if it is empty 
+     if(L2.isEmpty())
+    cout << " EMPTY " << endl;
+  else
+    cout << "The Queue has elements inside of it" << endl;
+    
+   //Remove thrice and check the elements 
+     
+     
+   //Check if Empty 
+
+   //Display all 
+
+   //Remove then check tbe element 
+
+   //Check if Empty 
+
+   //Display all 
+
+   //Try to delete front 
+   
+  return 0;
+}

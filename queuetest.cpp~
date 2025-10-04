@@ -1,0 +1,54 @@
+// CS211 HW4 Tester client for the queue class
+// INSTRUCTION: Must test each member function with do-while menu-switch and output
+// easy to understand results
+
+/* -----------------------------------------------------
+ Your name: **
+ Test client for the queue class
+ Compiler: g++
+ ------------------------------------------------------- */
+
+#include <iostream>
+#include "queue.h"
+using namespace std;
+
+int main()
+{
+  queue q; //the queue object
+  int answer;   // user menu choice
+
+  do {
+
+    try
+      {
+	cout << " ---------- MENU --------- " << endl;
+	cout << "1 call remove" << endl;
+	cout << "2 call add" << endl; 
+	cout << "3 call isEmpty" << endl;
+	cout << "4 call isFull" << endl;
+	cout << "5 call displayAll" << endl;
+	cout << "0 to quit" << endl;
+	
+	cin >> answer;
+	
+	switch (answer)
+	  {
+	    
+	    
+	    
+	  default: cout << "bad choice" << endl;
+	  }
+
+      }
+    // ** catches here to display error message but do not exit
+    catch(){queue::Underflow)
+      cer << "Error has occurred: Nothing in the queue to remove." << endl;
+    }
+  {catch(){queue::Overflow)
+      cer << "Error has occurred: Not enough space to add to queue." << endl;
+      }
+    } while ( answer != 0);
+
+
+}
+
